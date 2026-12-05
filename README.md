@@ -1,4 +1,4 @@
-# GIVA — Vehicle Intelligent Advisor
+# GIVA — Intelligent Vehicle Advisor
 
 **Team YUKTI · Build with Google Gemini · PS 02**
 

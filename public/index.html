@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GIVA · Focus Service Centre</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <svg class="icon-definitions" aria-hidden="true" focusable="false">
+    <linearGradient id="giva-voice-colour" gradientUnits="userSpaceOnUse" x1="5" y1="0" x2="44" y2="28">
+      <stop stop-color="#8492ff"/><stop offset=".48" stop-color="#b78be4"/><stop offset="1" stop-color="#f29abe"/>
+    </linearGradient>
+    <symbol id="icon-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 2.6 6.4M3 5v7h7"/></symbol>
+    <symbol id="icon-minimize" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="icon-expand" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v10a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9"/></symbol>
+    <symbol id="icon-job-card" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 11h6m-6 4h4"/></symbol>
+    <symbol id="icon-invoice" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Zm3 5h6m-6 4h6m-6 4h3"/></symbol>
+    <symbol id="icon-message" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5A8 8 0 0 1 9 18.2L4 20l1.6-4.5a7.5 7.5 0 1 1 14.4-4ZM9 10h7m-7 3h5"/></symbol>
+    <symbol id="icon-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/></symbol>
+    <symbol id="icon-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 6-3 7-3 9h18c0-2-3-3-3-9m-8 12a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="icon-bell-off" viewBox="0 0 24 24"><path d="m3 3 18 18M10 3.4A6 6 0 0 1 18 9c0 1.4.2 2.7.6 3.7M6.3 6.4A6 6 0 0 0 6 8c0 6-3 7-3 9h13m-6 3a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="icon-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-3 0h6"/></symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24"><path d="m14 5 5 5M4 20l4.5-1 11-11a2.1 2.1 0 0 0-3-3l-11 11L4 20Z"/></symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="brand"><div class="brand-logo" role="img" aria-label="GIVA" data-giva-motion></div></div>
+    <div class="header-tools">
+      <div class="switch" role="group" aria-label="Switch user">
+        <button id="advisor-view" class="quiet" aria-pressed="true">Advisor</button>
+        <button id="mechanic-view" class="quiet" aria-pressed="false">Mechanic</button>
+      </div>
+      <button id="reset" class="quiet" aria-label="Reset all" title="Reset all"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-reset"/></svg></button>
+    </div>
+  </header>
+  <main class="workspace">
+    <div class="layout">
+      <section class="tablet-device" aria-label="Service centre tablet">
+        <div class="device-label">Service centre tablet</div>
+        <div class="tablet-frame"><div class="tablet-screen">
+          <div class="tablet-title">
+            <span class="centre-name"><button type="button" id="advisor-home" class="quiet centre-symbol" aria-label="Workspace home">
+              <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-home"/></svg>
+            </button>Focus Service Centre</span>
+            <span class="staff-identity"><span class="staff-initials" id="tablet-initials" aria-hidden="true">MN</span><span><strong id="tablet-person">Meera Nair</strong><small id="tablet-role">Service Advisor</small></span></span>
+          </div>
+      <div class="tablet-workspace">
+        <nav class="advisor-navigation" aria-label="Advisor navigation">
+          <button id="advisor-activity-open" class="quiet" type="button" aria-controls="advisor-activity" hidden>Live activity</button>
+          <button id="advisor-conversation-open" class="quiet" type="button" hidden>View conversation</button>
+          <button id="run-check" type="button">Run service check</button>
+        </nav>
+      <div class="main-column" id="advisor-main-column">
+        <div class="page-heading" id="page-heading">
+          <div><p class="eyebrow" id="workspace-user"></p><h1 id="workspace-title"></h1><p id="workspace-subtitle"></p></div>
+          <div class="heading-actions"><button id="back-vehicles" class="quiet" hidden>Back to assigned vehicles</button></div>
+        </div>
+        <section class="jobs" id="jobs-panel" aria-labelledby="workspace-title" hidden>
+          <div class="job-list" id="job-list"></div>
+        </section>
+        <section class="panel conversation" id="activity-panel" aria-labelledby="conversation-title">
+          <div class="conversation-header" id="conversation-header" hidden>
+            <div class="agent-avatar giva-mark" aria-hidden="true"></div>
+            <h2 id="conversation-title">Conversation</h2>
+            <span class="pill" id="mode"></span>
+          </div>
+                    <div id="giva-start" class="giva-start">
+            <div class="welcome-mark" aria-hidden="true" data-giva-motion></div>
+            <h1 id="welcome-title">Good morning, Meera</h1>
+            <div class="welcome-prompt">
+              <div id="welcome-composer"></div>
+              <div class="home-shortcuts" id="home-shortcuts">
+                <button class="quiet" type="button" data-shortcut="Find a job card"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-job-card"/></svg><strong>Find a job card</strong><small>Look up a vehicle’s service record.</small></button>
+                <button class="quiet" type="button" data-shortcut="Review bill"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-invoice"/></svg><strong>Review bill</strong><small>Check charges and totals.</small></button>
+                <button class="quiet" type="button" data-shortcut="Draft a service update"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-message"/></svg><strong>Update a customer</strong><small>Draft a message about service progress.</small></button>
+              </div>
+              <div class="home-shortcuts" id="mechanic-shortcuts" hidden>
+                <button class="quiet" type="button" id="mechanic-latest"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-job-card"/></svg><strong>Latest job card</strong><small id="mechanic-latest-caption"></small></button>
+                <button class="quiet" type="button" id="mechanic-assigned"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-arrow-right"/></svg><strong>Assigned vehicles</strong><small>Open a vehicle for inspection.</small></button>
+                <button class="quiet" type="button" id="mechanic-approvals"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-message"/></svg><strong>Awaiting approval</strong><small>Review jobs waiting for a customer decision.</small></button>
+              </div>
+            </div>
+          </div>
+          <div id="transcript" role="log" aria-label="GIVA actions and voice transcript"></div>
+          <div id="call-outcome" class="call-outcome" aria-live="polite" hidden></div>
+          <div id="activity-composer" class="activity-composer">
+            <form id="staff-chat" class="staff-chat">
+              <input id="staff-message" aria-label="Message GIVA" placeholder="Ask GIVA about service reminders" maxlength="280" required autocomplete="off">
+              <button aria-label="Send message" title="Send message"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-send"/></svg></button>
+            </form>
+          </div>
+          <p id="notice" role="status"></p>
+        </section>
+        <section class="panel job" id="active-job" aria-labelledby="job-title" hidden>
+          <div class="job-heading"><div><p class="eyebrow" id="job-reference"></p><h2 id="job-title"></h2></div><div class="job-heading-controls"><span id="job-status" class="pill"></span><div id="inspection-toolbar" class="actions" hidden></div></div></div>
+          <div class="job-content">
+            <div class="job-overview">
+              <figure id="job-vehicle-photo" class="vehicle-cover" hidden>
+                <img src="/swift.jpg" alt="Example car photographed from the front">
+                <figcaption>Sample vehicle photo</figcaption>
+              </figure>
+              <div id="record"></div>
+            </div>
+          <section id="inspection-entry" class="inspection-entry" aria-labelledby="inspection-title" hidden>
+            <h3 id="inspection-title">Inspection findings</h3>
+            <div id="inspection-actions" class="actions"></div>
+            <div id="mechanic-voice"></div>
+          </section>
+            <div id="invoice"></div>
+          </div>
+          <div id="actions" class="actions"></div>
+        </section>
+      </div>
+        <section id="advisor-activity" class="advisor-activity" aria-labelledby="advisor-activity-title" hidden>
+          <header class="advisor-activity-header">
+            <div class="advisor-activity-heading"><h2 id="advisor-activity-title" tabindex="-1">Live activity</h2><span class="activity-voice-motion" id="activity-voice-motion" aria-hidden="true" data-giva-motion hidden></span><p id="advisor-activity-status" role="status"></p></div>
+            <div class="actions">
+              <button id="advisor-activity-toggle" class="quiet" type="button" aria-controls="advisor-activity-log" aria-expanded="false" aria-label="Expand live activity">
+                <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-expand"/></svg>
+              </button>
+              <button id="advisor-activity-close" class="quiet" type="button" aria-label="Close live activity" title="Close live activity">
+                <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-close"/></svg>
+              </button>
+            </div>
+          </header>
+          <div id="advisor-activity-log" class="advisor-activity-log" role="log" aria-label="Service call activity" tabindex="0"></div>
+          <div id="activity-voice-controls"></div>
+        </section>
+        <dialog id="advisor-conversations" class="advisor-conversations" aria-labelledby="advisor-conversations-title">
+          <header class="advisor-activity-header">
+            <h2 id="advisor-conversations-title">Customer conversations</h2>
+            <form method="dialog"><button class="quiet" aria-label="Close customer conversations">×</button></form>
+          </header>
+          <div id="advisor-due-list" class="advisor-due-list"></div>
+        </dialog>
+      </div>
+        </div></div>
+      </section>
+      <aside class="phone-column" id="phone-panel" aria-labelledby="phone-title">
+        <div class="phone-heading"><h2 id="phone-title">Customer phone</h2><button type="button" id="ringtone-mute" class="quiet" aria-label="Mute ringtone" aria-pressed="false" title="Mute ringtone"><svg class="ui-icon bell-on" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-bell"/></svg><svg class="ui-icon bell-off" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-bell-off"/></svg></button></div>
+        <div class="phone" id="drawer">
+          <div class="phone-screen">
+            <div class="phone-bar" aria-hidden="true"><span id="device-clock"></span><i class="phone-camera"></i><span class="phone-indicators"><i class="phone-signal"></i><i class="phone-wifi"></i><i class="phone-battery"></i></span></div>
+            <div class="lock-screen" id="lock-screen"><time id="lock-time"></time><span id="lock-date"></span></div>
+            <span class="phone-status" id="call-status" role="status"></span>
+            <div class="caller">
+              <div class="wave" aria-hidden="true"><span class="giva-mark"></span></div>
+              <strong id="call-title"></strong><small id="call-sub"></small>
+            </div>
+            <div class="phone-footer">
+              <div id="call-actions" class="actions"></div>
+              <div id="customer-voice">
+                <div id="voice" class="voice" hidden>
+                  <div class="actions"><button class="quiet" id="hangup">End call</button></div>
+                </div>
+              </div>
+              <div id="latency" class="latency" role="status"></div>
+              <div class="home-indicator" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <dialog id="job-dialog" aria-labelledby="dialog-title">
+    <div class="job-heading"><div><p class="eyebrow" id="dialog-reference"></p><h2 id="dialog-title"></h2></div><form method="dialog"><button class="quiet">Close</button></form></div>
+    <div id="dialog-details"></div>
+    <div id="dialog-actions" class="actions"></div>
+  </dialog>
+  <template id="giva-motion-mark">
+<svg class="motion-mark" viewBox="0 0 52 52" aria-hidden="true" focusable="false">
+  <g class="giva-bars" fill="none" stroke="url(#giva-voice-colour)" stroke-width="3" stroke-linecap="round">
+        <path d="M6 22V30"/>
+        <path d="M10.5 20V32"/>
+        <path d="M15 17V35"/>
+        <path d="M19.5 12V40"/>
+        <path d="M24 6V46"/>
+        <path d="M28.5 12V40"/>
+        <path d="M33 17V35"/>
+        <path d="M37.5 20V32"/>
+        <path d="M42 22V30"/>
+  </g>
+  <path class="giva-star" fill="#f5a2c8" d="M44 6c.8 2.8 2 4 4.8 4.8-2.8.8-4 2-4.8 4.8-.8-2.8-2-4-4.8-4.8C42 10 43.2 8.8 44 6Z"/>
+</svg>
+  </template>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1926,6 +1926,12 @@ function renderJob() {
       if (state.phase === 'booked') await action('check_in')
       findingDraft ??= { part: '', note: '' }
     }, { target: 'inspection-toolbar', secondary: true, icon: 'edit' })
+    if (state.phase === 'inspection' && !findingDraft && Object.values(state.items).some(item => item.decision === 'pending')) {
+      addButton(`Call ${state.customer} for approval`, () => {
+        armRingtone()
+        return action('finish_inspection')
+      }, { target: 'inspection-toolbar', secondary: true })
+    }
     if (findingDraft) renderFindingFields()
     if (typedFindings.length) renderFindingReview(typedFindings)
     if (typedFindings.length || checkedFinding) {
@@ -2025,7 +2031,7 @@ function renderPhone() {
     : incoming || waiting || connected || ended ? 'GIVA · Repair approval' : 'Waiting for a call'
   if (session?.role === 'mechanic') $('mechanic-voice').append($('voice'))
   else $('customer-voice').append($('voice'))
-  $('hangup').textContent = session?.role === 'mechanic' ? 'Save & end voice session' : 'End call'
+  $('hangup').textContent = session?.role === 'mechanic' ? 'Finish & save findings' : 'End call'
   $('voice').hidden = !session
   $('call-actions').replaceChildren()
   if (ringing) {
@@ -2346,7 +2352,10 @@ async function readVoice(current, role) {
             entry.querySelector('.caption-avatar').textContent = current.speaker[0]
           }
         }
-        if (message.changed) {
+        if (message.jobState) {
+          state = message.jobState
+          render()
+        } else if (message.changed) {
           await refresh().catch(error => {
             if (!message.complete) throw error
           })
@@ -2605,12 +2614,20 @@ $('hangup').addEventListener('click', () => {
       $('notice').textContent = 'Wait for GIVA to capture the current finding, then save and end the session.'
       return
     }
+    armRingtone()
     void run(async () => {
       current.closing = true
       try {
         const result = await action('end_mechanic_voice')
-        if (session === current) endVoice()
-        $('notice').textContent = result?.saved ? 'Findings saved to the job card.' : 'Voice session ended.'
+        if (session !== current) return
+        if (result?.saved) {
+          render()
+          current.closing = false
+          await closeAfterFarewell(current, result.line)
+        } else {
+          endVoice()
+          $('notice').textContent = 'No new findings were captured. Record or type the findings to continue.'
+        }
       } finally {
         current.closing = false
       }

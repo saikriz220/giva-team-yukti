@@ -342,7 +342,10 @@ function startVoice(role, output, workspace) {
     farewellSent = true
     stopWaitingForReply()
     bookingReplies = [[]]
-    emit({ changed: true, content: { turnComplete: true }, complete: completion })
+    emit({
+      changed: true, content: { turnComplete: true }, complete: completion,
+      ...(role === 'mechanic' ? { jobState: { ...workspaceView(visit, workspace.visits), voiceAvailable: Boolean(key) } } : {}),
+    })
     stop()
   }
   const stop = () => {
@@ -360,13 +363,12 @@ function startVoice(role, output, workspace) {
     emit({ error: 'This voice session reached its time limit. Pick up again to continue.' })
     stop()
   }, 4 * 60 * 1000) : undefined
-  workspace.live = { stop, saveFindings() {
+  workspace.live = { stop, finishFindings() {
     if (role !== 'mechanic') throw Error('There is no open mechanic voice session.')
     if (inputActive) throw Error('Wait until GIVA has captured the current finding before ending.')
     if (proposal?.action !== 'confirm_findings') return { saved: false }
-    act(visit, 'save_findings', proposal.args)
-    proposal = null
-    return { saved: true }
+    finishMechanicFindings()
+    return { saved: true, calling: visit.phase === 'approval', line: completion.line }
   }, input(chunks, start, end) {
     if (!ready || ws.readyState !== WebSocket.OPEN) throw Error('Voice is still connecting.')
     if (start) {
@@ -824,7 +826,7 @@ const server = createServer(async (req, res) => {
       visits = newVisits()
       visit = visits['GIVA-1042']
     } else if (data.action === 'end_mechanic_voice') {
-      result = live ? live.saveFindings() : { saved: false }
+      result = live ? live.finishFindings() : { saved: false }
       live?.stop()
     } else if (data.action === 'start_sample_approval') {
       live?.stop()
